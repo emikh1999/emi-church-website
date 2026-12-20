@@ -1,0 +1,36 @@
+@use "app/app";
+
+:root {
+  color-scheme: light;
+  --paper: #faf7f1;
+  --ink: #292227;
+  --muted: #60565a;
+  --plum: #54283f;
+  --line: #e7dfdc;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+  --sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --rainbow: linear-gradient(90deg, #bc5f6d 0 16.67%, #c78056 16.67% 33.33%, #c6a34e 33.33% 50%, #708866 50% 66.67%, #568690 66.67% 83.33%, #8d6b9a 83.33%);
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body { margin: 0; }
+
+img { display: block; max-width: 100%; }
+
+a { color: inherit; }
+
+button { font: inherit; }
+
+:focus-visible { outline: 3px solid #98654d; outline-offset: 4px; }
+
+::selection { background: #ead4e2; color: #402234; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
