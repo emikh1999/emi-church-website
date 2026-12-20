@@ -1,0 +1,127 @@
+  <section class="hero" aria-labelledby="welcome-title">
+    <div class="wrap hero-layout">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="rainbow-line" aria-hidden="true"></span>EMI 高雄教會</p>
+        <h1 id="welcome-title">在愛裡，<br><span>如你所是。</span></h1>
+        <p class="hero-description">無論你的性別認同、性傾向或信仰背景，歡迎你來到 EMI 高雄。一起敬拜、認識朋友，在信仰裡找到可以安心做自己的地方。</p>
+        <div class="hero-actions">
+          <a class="button" href="#visit">主日聚會 <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#first-visit">第一次來 <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="images/kaohsiung/sunday-service.jpg" width="1500" height="1000"
+          alt="會眾在 EMI 聚會中站立敬拜，前方一位成員正拿著麥克風" fetchpriority="high">
+        <figcaption>EMI 教會聚會紀錄</figcaption>
+      </figure>
+    </div>
+    <div class="wrap quick-info" aria-label="主日聚會摘要">
+      <a href="#visit">
+        <span>主日聚會</span>
+        <strong>{{ church.gatheringTime }}</strong>
+      </a>
+      <a href="#visit">
+        <span>交通</span>
+        <strong>{{ church.transit }}</strong>
+      </a>
+      <a href="#online">
+        <span>線上主日</span>
+        <strong>週日 10:15 於 LINE 公布連結</strong>
+      </a>
+    </div>
+  </section>
+
+  <section class="about section" id="about" aria-labelledby="about-title">
+    <div class="wrap about-layout">
+      <figure class="about-figure">
+        <img src="images/kaohsiung/rainbow-community.jpg" width="720" height="1080" loading="lazy"
+          alt="EMI 成員在戶外活動合影，手中拿著有彩虹色的十字架">
+      </figure>
+      <div class="about-copy">
+        <p class="eyebrow"><span class="rainbow-line" aria-hidden="true"></span>認識我們</p>
+        <h2 id="about-title">一間性別友善的教會</h2>
+        <p>我們相信上帝的愛臨到每一個人。EMI 高雄是一個基督信仰群體，在這裡我們一起敬拜、查考聖經，也在日常生活中彼此陪伴。</p>
+        <p>我們歡迎 LGBTQ+ 朋友，尊重每個人的性別認同、性別表達、性傾向和家庭樣貌。你可以決定希望被怎麼稱呼，也可以按自己的步調認識信仰。</p>
+        <a class="text-link" [routerLink]="church.faith">閱讀 EMI 信仰告白 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section visit" id="visit" aria-labelledby="visit-title">
+    <div class="wrap visit-layout">
+      <div class="visit-copy">
+        <p class="eyebrow"><span class="rainbow-line" aria-hidden="true"></span>聚會資訊</p>
+        <h2 id="visit-title">高雄主日聚會</h2>
+        <p>歡迎在週日和我們一起敬拜、聽講道。初次來訪，或想確認聚會地點與交通，都可以先用 LINE 聯絡我們。</p>
+        <a class="button" [href]="church.line">用 LINE 詢問 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="gathering-card">
+        <dl>
+          <div>
+            <dt>聚會時間</dt>
+            <dd>{{ church.gatheringTime }}</dd>
+          </div>
+          <div>
+            <dt>聚會地點</dt>
+            <dd>
+              {{ church.address }}
+              <small>繁中原站所列地址，出發前請透過官方 LINE 確認。</small>
+            </dd>
+          </div>
+          <div>
+            <dt>大眾運輸</dt>
+            <dd>{{ church.transit }}</dd>
+          </div>
+          <div id="online">
+            <dt>線上主日</dt>
+            <dd>{{ church.onlineTime }}</dd>
+          </div>
+        </dl>
+        <div class="gathering-links">
+          <a class="text-link" routerLink="/kaohsiung/directions">查看交通與地圖 <span aria-hidden="true">→</span></a>
+          <a class="text-link" [href]="church.youtube">EMI YouTube <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section activities" id="activities" aria-labelledby="activities-title">
+    <div class="wrap">
+      <div class="section-intro">
+        <p class="eyebrow"><span class="rainbow-line" aria-hidden="true"></span>小組與活動</p>
+        <h2 id="activities-title">在主日以外相聚</h2>
+        <p>最新聚會與活動消息，可在 <a [href]="church.line">官方 LINE</a> 和 <a [href]="church.facebook">Facebook</a> 查看。</p>
+      </div>
+      <div class="activity-grid">
+        @for (activity of activities; track activity.title) {
+          <article class="activity-card">
+            <img [src]="'images/kaohsiung/' + activity.image" [alt]="activity.imageAlt" loading="lazy" width="800" height="530">
+            <div class="activity-copy">
+              <h3>{{ activity.title }}</h3>
+              <p>{{ activity.description }}</p>
+              <a class="text-link" [routerLink]="activity.path">{{ activity.label }} <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="faq section" id="first-visit" aria-labelledby="faq-title">
+    <span id="faq" class="section-anchor" aria-hidden="true"></span>
+    <div class="wrap faq-layout">
+      <div>
+        <p class="eyebrow"><span class="rainbow-line" aria-hidden="true"></span>初次來訪</p>
+        <h2 id="faq-title">第一次來，<br>從這裡開始。</h2>
+        <a class="text-link" [href]="church.line">還有問題？用 LINE 聯絡我們 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="questions">
+        @for (item of questions; track item.question) {
+          <details>
+            <summary>{{ item.question }} <span class="disclosure-icon" aria-hidden="true"></span></summary>
+            <p>{{ item.answer }}</p>
+          </details>
+        }
+      </div>
+    </div>
+  </section>

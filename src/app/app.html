@@ -1,0 +1,45 @@
+<a class="skip-link" href="#main" (click)="$event.preventDefault(); main.focus()">跳至主要內容</a>
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" routerLink="/" (click)="menuOpen.set(false)" aria-label="EMI 高雄教會首頁">
+      <img src="images/emi-logo.png" width="57" height="46" alt="">
+      <span><strong>{{ church.name }}</strong><small>EMI KAOHSIUNG</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-controls="main-navigation"
+      #menuButton [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())">
+      選單 <span aria-hidden="true">{{ menuOpen() ? '×' : '☰' }}</span>
+    </button>
+    <nav class="main-nav" id="main-navigation" aria-label="主要導覽" [class.is-open]="menuOpen()"
+      (keydown.escape)="closeMenuFromKeyboard(menuButton)">
+      @for (link of links; track link.path) {
+        <a [routerLink]="link.path" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)">{{ link.label }}</a>
+      }
+      <a class="button button--small" routerLink="/" fragment="first-visit" (click)="menuOpen.set(false)">
+        初次來訪 <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main #main id="main" tabindex="-1"><router-outlet /></main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a class="brand" routerLink="/" aria-label="EMI 高雄教會首頁">
+      <img src="images/emi-logo.png" width="57" height="46" alt="">
+      <span><strong>{{ church.name }}</strong><small>EMI KAOHSIUNG</small></span>
+    </a>
+    <nav aria-label="官方社群">
+      @for (link of socialLinks; track link.href) {
+        <a [href]="link.href">{{ link.label }}</a>
+      }
+    </nav>
+    <nav aria-label="EMI 台灣各地資訊">
+      <a routerLink="/emi-taiwan">EMI 台灣</a>
+      <a routerLink="/taichung">台中教會</a>
+      <a routerLink="/locations/city-groups">各城市小組</a>
+      <a routerLink="/global">EMI Global</a>
+      <a routerLink="/contact">聯絡我們</a>
+    </nav>
+  </div>
+</footer>

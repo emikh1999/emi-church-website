@@ -1,0 +1,77 @@
+<ng-template #action let-link>
+  @if (link.path) {
+    <a class="text-link" [routerLink]="link.path" [fragment]="link.fragment || undefined">{{ link.label }} <span aria-hidden="true">→</span></a>
+  } @else {
+    <a class="text-link" [href]="link.href">{{ link.label }} <span aria-hidden="true">↗</span></a>
+  }
+</ng-template>
+
+<article [attr.lang]="page().lang || null">
+  <header class="page-header">
+    <div class="wrap page-header-inner" [class.has-image]="page().image">
+      <div>
+        <p class="eyebrow"><span class="rainbow-line" aria-hidden="true"></span>{{ page().category }}</p>
+        <h1>{{ page().title }}</h1>
+        <p class="page-intro">{{ page().intro }}</p>
+        @if (page().links; as links) {
+          <div class="page-links">
+            @for (link of links; track link.label) {
+              <ng-container [ngTemplateOutlet]="action" [ngTemplateOutletContext]="{ $implicit: link }" />
+            }
+          </div>
+        }
+      </div>
+      @if (page().image; as image) {
+        <img class="page-hero-image" [class.poster]="image.poster" [src]="image.src" [alt]="image.alt" fetchpriority="high">
+      }
+    </div>
+  </header>
+
+  @for (section of page().sections; track section.title) {
+    <section class="content-section" [attr.id]="section.id">
+      <div class="wrap">
+        <h2>{{ section.title }}</h2>
+        @for (paragraph of section.paragraphs; track $index) {
+          <p class="section-text">{{ paragraph }}</p>
+        }
+        @if (section.points; as points) {
+          <ul class="page-points">
+            @for (point of points; track point) { <li>{{ point }}</li> }
+          </ul>
+        }
+        @if (section.facts; as facts) {
+          <dl class="page-facts">
+            @for (fact of facts; track fact.label) {
+              <div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div>
+            }
+          </dl>
+        }
+        @if (section.cards; as cards) {
+          <div class="page-grid">
+            @for (card of cards; track card.title) {
+              <article class="page-card">
+                @if (card.image; as image) {
+                  <img [class.poster]="image.poster" [src]="image.src" [alt]="image.alt" loading="lazy">
+                }
+                <div class="page-card-copy">
+                  <h3>{{ card.title }}</h3>
+                  @if (card.text) { <p>{{ card.text }}</p> }
+                  @if (card.link) {
+                    <ng-container [ngTemplateOutlet]="action" [ngTemplateOutletContext]="{ $implicit: card.link }" />
+                  }
+                </div>
+              </article>
+            }
+          </div>
+        }
+        @if (section.links; as links) {
+          <div class="page-links">
+            @for (link of links; track link.label) {
+              <ng-container [ngTemplateOutlet]="action" [ngTemplateOutletContext]="{ $implicit: link }" />
+            }
+          </div>
+        }
+      </div>
+    </section>
+  }
+</article>
